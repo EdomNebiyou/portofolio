@@ -6,6 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Full-Stack Developer Portfolio</title>
     <style>
+        /* Modern Standard (Firefox, Chrome 121+) */
+html {
+  scrollbar-width: thin; /* Options: auto, thin, none */
+  scrollbar-color: #9a0e0e transparent; /* thumb track */
+}
+
+/* Webkit Browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 10px; /* Width of the scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* Color of the track */
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent; /* Color of the handle */
+  border-radius: 5px; /* Rounded corners */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: transparent; /* Color on hover */
+}
+
         * {
             margin: 0;
             padding: 0;
@@ -19,7 +43,7 @@
             --bg-tertiary: #1e1e2e;
             --text-primary: #e0e0e0;
             --text-secondary: #a0a0a0;
-            --accent-cyan: #00d9ff;
+            --accent-cyan: #c506b5;
             --accent-purple: #b026ff;
             --accent-coral: #ff6b6b;
             --accent-green: #39ff14;
@@ -33,7 +57,7 @@
             --bg-tertiary: #e8e8ed;
             --text-primary: #1a1a1a;
             --text-secondary: #666666;
-            --accent-cyan: #0088cc;
+            --accent-cyan: #c50073;
             --accent-purple: #7b1fa2;
             --accent-coral: #d32f2f;
             --accent-green: #2e7d32;
@@ -729,7 +753,7 @@
         /* Scroll to Top Button */
         .scroll-top {
             position: fixed;
-            bottom: 2rem;
+            bottom: 6rem;
             right: 2rem;
             width: 50px;
             height: 50px;
@@ -751,6 +775,34 @@
         }
 
         .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--shadow-glow);
+        }
+        /* Scroll to Bottom Button */
+        .scroll-bottom {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-cyan);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-bottom.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .scroll-bottom:hover {
             transform: translateY(-5px);
             box-shadow: 0 10px 20px var(--shadow-glow);
         }
@@ -1104,7 +1156,8 @@
 
     <!-- Scroll to Top Button -->
     <button class="scroll-top" aria-label="Scroll to top">↑</button>
-
+    
+    <button class="scroll-bottom" aria-label="Scroll to bottom">↓</button>
     <script>
         // Typing Animation
         const texts = [
@@ -1227,6 +1280,23 @@
         scrollTopBtn.addEventListener('click', () => {
             window.scrollTo({
                 top: 0,
+                behavior: 'smooth'
+            });
+        });
+        // Scroll to Bottom Button
+        const scrollBottomBtn = document.querySelector('.scroll-bottom');
+
+        window.addEventListener('scroll', () => {
+            if ((document.documentElement.scrollHeight - window.pageYOffset) > 1800) {
+                scrollBottomBtn.classList.add('visible');
+            } else {
+                scrollBottomBtn.classList.remove('visible');
+            }
+        });
+
+        scrollBottomBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: document.documentElement.scrollHeight,
                 behavior: 'smooth'
             });
         });
