@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Full-Stack Developer Portfolio</title>
+    <title>Nexa Studio — Digital Agency</title>
     <style>
         /* Modern Standard (Firefox, Chrome 121+) */
 html {
@@ -170,6 +170,7 @@ html {
         .theme-toggle {
             background: var(--bg-secondary);
             border: 2px solid var(--border-color);
+            color: var(--text-primary);
             border-radius: 50px;
             padding: 0.5rem 1rem;
             cursor: pointer;
@@ -339,14 +340,18 @@ html {
         .about-image-placeholder {
             width: 100%;
             aspect-ratio: 1;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
             border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
+            overflow: hidden;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             transition: transform 0.3s ease;
+        }
+
+        .about-image-placeholder img,
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
         }
 
         .about-image-placeholder:hover {
@@ -430,7 +435,7 @@ html {
         .project-image {
             width: 100%;
             height: 200px;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            background: var(--bg-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -814,14 +819,14 @@ html {
     <!-- Navigation -->
     <nav>
         <div class="container">
-            <div class="logo">&lt;/DEV&gt;</div>
+            <div class="logo">NEXA/STUDIO</div>
             <button class="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
             <ul class="nav-links">
                 <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
+                <li><a href="#about">Studio</a></li>
+                <li><a href="#skills">Services</a></li>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#experience">Process</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <button class="theme-toggle" aria-label="Toggle theme">
@@ -834,16 +839,16 @@ html {
     <section id="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>Full-Stack Developer</h1>
+                <h1>We build brands people remember.</h1>
                 <div class="typing-text">
                     <span id="typed-text"></span><span class="typing-cursor"></span>
                 </div>
                 <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
-                    Crafting innovative web solutions with modern technologies and clean code
+                    Nexa is an independent digital agency creating bold identities, useful products, and websites built to grow.
                 </p>
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                    <a href="#projects" class="btn btn-primary">Explore Our Work</a>
+                    <a href="#contact" class="btn btn-secondary">Start a Project</a>
                 </div>
             </div>
         </div>
@@ -852,26 +857,23 @@ html {
     <!-- About Section -->
     <section id="about">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
+            <h2 class="section-title">A small studio with big momentum.</h2>
             <div class="about-content">
                 <div class="about-text">
                     <p>
-                        Hi! I'm a passionate full-stack developer with a love for creating elegant solutions to complex problems. 
-                        With expertise in both frontend and backend technologies, I build scalable, user-friendly applications 
-                        that make a difference.
+                        We are a strategy, design, and technology studio for teams ready to make their next move. Our work turns ambitious ideas into clear, memorable digital experiences.
                     </p>
                     <p>
-                        My journey in web development started with a curiosity about how things work behind the scenes. 
-                        Today, I specialize in modern JavaScript frameworks, cloud technologies, and database design, 
-                        always staying updated with the latest industry trends.
+                        From the first workshop to launch day, we work closely with founders and in-house teams. One focused team means fewer handoffs, faster decisions, and sharper work.
                     </p>
                     <p>
-                        When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, 
-                        or sharing knowledge with the developer community.
+                        We pair considered creative direction with solid execution so every touchpoint feels intentional — and performs when it matters.
                     </p>
                 </div>
                 <div class="about-image">
-                    <div class="about-image-placeholder">👨‍💻</div>
+                    <div class="about-image-placeholder">
+                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85" alt="Creative team collaborating in a bright studio">
+                    </div>
                 </div>
             </div>
         </div>
@@ -880,56 +882,46 @@ html {
     <!-- Skills Section -->
     <section id="skills">
         <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
+            <h2 class="section-title">What we bring to the table.</h2>
             <div class="skills-grid">
                 <div class="skill-category">
-                    <h3>Frontend</h3>
+                    <h3>Brand Strategy</h3>
                     <div class="skill-list">
-                        <span class="skill-tag">React.js</span>
-                        <span class="skill-tag">Vue.js</span>
-                        <span class="skill-tag">TypeScript</span>
-                        <span class="skill-tag">Next.js</span>
-                        <span class="skill-tag">HTML5</span>
-                        <span class="skill-tag">CSS3</span>
-                        <span class="skill-tag">Tailwind CSS</span>
-                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Positioning</span>
+                        <span class="skill-tag">Research</span>
+                        <span class="skill-tag">Naming</span>
+                        <span class="skill-tag">Messaging</span>
+                        <span class="skill-tag">Workshops</span>
                     </div>
                 </div>
                 <div class="skill-category">
-                    <h3>Backend</h3>
+                    <h3>Identity & Design</h3>
                     <div class="skill-list">
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">Express.js</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">FastAPI</span>
-                        <span class="skill-tag">Django</span>
-                        <span class="skill-tag">REST APIs</span>
-                        <span class="skill-tag">GraphQL</span>
-                        <span class="skill-tag">WebSockets</span>
+                        <span class="skill-tag">Visual Identity</span>
+                        <span class="skill-tag">Art Direction</span>
+                        <span class="skill-tag">Design Systems</span>
+                        <span class="skill-tag">Campaigns</span>
+                        <span class="skill-tag">Content</span>
                     </div>
                 </div>
                 <div class="skill-category">
-                    <h3>Database</h3>
+                    <h3>Digital Products</h3>
                     <div class="skill-list">
-                        <span class="skill-tag">MongoDB</span>
-                        <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">MySQL</span>
-                        <span class="skill-tag">Redis</span>
-                        <span class="skill-tag">Firebase</span>
-                        <span class="skill-tag">Prisma</span>
+                        <span class="skill-tag">Web Design</span>
+                        <span class="skill-tag">UX/UI</span>
+                        <span class="skill-tag">Prototyping</span>
+                        <span class="skill-tag">E-commerce</span>
+                        <span class="skill-tag">No-code</span>
                     </div>
                 </div>
                 <div class="skill-category">
-                    <h3>DevOps & Tools</h3>
+                    <h3>Growth & Launch</h3>
                     <div class="skill-list">
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">AWS</span>
-                        <span class="skill-tag">Kubernetes</span>
-                        <span class="skill-tag">CI/CD</span>
-                        <span class="skill-tag">Nginx</span>
-                        <span class="skill-tag">Linux</span>
-                        <span class="skill-tag">Jenkins</span>
+                        <span class="skill-tag">Launch Planning</span>
+                        <span class="skill-tag">SEO</span>
+                        <span class="skill-tag">Analytics</span>
+                        <span class="skill-tag">Optimization</span>
+                        <span class="skill-tag">Support</span>
                     </div>
                 </div>
             </div>
@@ -939,112 +931,100 @@ html {
     <!-- Projects Section -->
     <section id="projects">
         <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
+            <h2 class="section-title">Selected work, built for impact.</h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <div class="project-image">🚀</div>
+                    <div class="project-image"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85" alt="Analytics dashboard on a laptop"></div>
                     <div class="project-content">
-                        <h3>E-Commerce Platform</h3>
-                        <p>A full-featured online store with real-time inventory management, payment integration, and admin dashboard.</p>
+                        <h3>Orbital Finance</h3>
+                        <p>A confident new identity and investor-facing digital platform for a fintech team simplifying business finance.</p>
                         <div class="project-tags">
-                            <span class="project-tag">React</span>
-                            <span class="project-tag">Node.js</span>
-                            <span class="project-tag">MongoDB</span>
-                            <span class="project-tag">Stripe</span>
+                            <span class="project-tag">Strategy</span>
+                            <span class="project-tag">Identity</span>
+                            <span class="project-tag">Web Design</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link">View Demo →</a>
-                            <a href="#" class="project-link">GitHub →</a>
+                            <a href="#" class="project-link">View Case Study →</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <div class="project-image">💬</div>
+                    <div class="project-image"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1000&q=85" alt="Designer working on brand layouts"></div>
                     <div class="project-content">
-                        <h3>Real-Time Chat App</h3>
-                        <p>WebSocket-based chat application with typing indicators, file sharing, and group chat functionality.</p>
+                        <h3>Kindred Coffee</h3>
+                        <p>A warm, tactile brand world and e-commerce experience that brings a neighborhood coffee roaster online.</p>
                         <div class="project-tags">
-                            <span class="project-tag">Vue.js</span>
-                            <span class="project-tag">Socket.io</span>
-                            <span class="project-tag">Express</span>
-                            <span class="project-tag">Redis</span>
+                            <span class="project-tag">Brand Identity</span>
+                            <span class="project-tag">Packaging</span>
+                            <span class="project-tag">E-commerce</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link">View Demo →</a>
-                            <a href="#" class="project-link">GitHub →</a>
+                            <a href="#" class="project-link">View Case Study →</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <div class="project-image">📊</div>
+                    <div class="project-image"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85" alt="Laptop showing a modern product interface"></div>
                     <div class="project-content">
-                        <h3>Analytics Dashboard</h3>
-                        <p>Interactive data visualization dashboard with real-time metrics and customizable reports.</p>
+                        <h3>Atlas Health</h3>
+                        <p>An accessible healthcare platform that makes finding trusted care feel personal, clear, and calm.</p>
                         <div class="project-tags">
-                            <span class="project-tag">Next.js</span>
-                            <span class="project-tag">Python</span>
-                            <span class="project-tag">PostgreSQL</span>
-                            <span class="project-tag">D3.js</span>
+                            <span class="project-tag">UX Research</span>
+                            <span class="project-tag">Product Design</span>
+                            <span class="project-tag">Development</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link">View Demo →</a>
-                            <a href="#" class="project-link">GitHub →</a>
+                            <a href="#" class="project-link">View Case Study →</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <div class="project-image">🎯</div>
+                    <div class="project-image"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Modern workspace with natural light"></div>
                     <div class="project-content">
-                        <h3>Task Management System</h3>
-                        <p>Collaborative project management tool with drag-and-drop interface, notifications, and team collaboration features.</p>
+                        <h3>Field Notes</h3>
+                        <p>A flexible editorial identity and digital home for a journal documenting ideas, places, and people in motion.</p>
                         <div class="project-tags">
-                            <span class="project-tag">React</span>
-                            <span class="project-tag">FastAPI</span>
-                            <span class="project-tag">MongoDB</span>
-                            <span class="project-tag">Docker</span>
+                            <span class="project-tag">Editorial</span>
+                            <span class="project-tag">Art Direction</span>
+                            <span class="project-tag">Web Design</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link">View Demo →</a>
-                            <a href="#" class="project-link">GitHub →</a>
+                            <a href="#" class="project-link">View Case Study →</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <div class="project-image">🎨</div>
+                    <div class="project-image"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=85" alt="Team collaborating around a table"></div>
                     <div class="project-content">
-                        <h3>Portfolio Generator</h3>
-                        <p>SaaS platform that allows users to create and customize their portfolio websites with drag-and-drop editor.</p>
+                        <h3>Common Ground</h3>
+                        <p>A purposeful campaign and event experience helping a local initiative turn shared values into collective action.</p>
                         <div class="project-tags">
-                            <span class="project-tag">TypeScript</span>
-                            <span class="project-tag">Node.js</span>
-                            <span class="project-tag">AWS</span>
-                            <span class="project-tag">GraphQL</span>
+                            <span class="project-tag">Campaign</span>
+                            <span class="project-tag">Content</span>
+                            <span class="project-tag">Experience</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link">View Demo →</a>
-                            <a href="#" class="project-link">GitHub →</a>
+                            <a href="#" class="project-link">View Case Study →</a>
                         </div>
                     </div>
                 </div>
 
                 <div class="project-card">
-                    <div class="project-image">🔐</div>
+                    <div class="project-image"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=85" alt="Creative professionals planning a digital project"></div>
                     <div class="project-content">
-                        <h3>Authentication Service</h3>
-                        <p>Microservice for user authentication with JWT, OAuth, 2FA, and role-based access control.</p>
+                        <h3>Solace Spaces</h3>
+                        <p>A refined brand and booking experience for a new generation of restorative spaces and thoughtful retreats.</p>
                         <div class="project-tags">
-                            <span class="project-tag">Python</span>
-                            <span class="project-tag">Django</span>
-                            <span class="project-tag">PostgreSQL</span>
-                            <span class="project-tag">Docker</span>
+                            <span class="project-tag">Brand Strategy</span>
+                            <span class="project-tag">UX/UI</span>
+                            <span class="project-tag">Launch</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link">View Demo →</a>
-                            <a href="#" class="project-link">GitHub →</a>
+                            <a href="#" class="project-link">View Case Study →</a>
                         </div>
                     </div>
                 </div>
@@ -1055,52 +1035,48 @@ html {
     <!-- Experience Section -->
     <section id="experience">
         <div class="container">
-            <h2 class="section-title">Work Experience</h2>
+            <h2 class="section-title">How we make good work happen.</h2>
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <h3>Senior Full-Stack Developer</h3>
-                        <div class="company">Tech Innovations Inc.</div>
-                        <div class="date">2022 - Present</div>
+                        <h3>01. Discover</h3>
+                        <div class="company">Listen before we make</div>
+                        <div class="date">Week 01</div>
                         <p>
-                            Leading development of enterprise web applications using React, Node.js, and cloud infrastructure. 
-                            Mentoring junior developers and implementing best practices for code quality and testing.
+                            We get close to your business, audience, and ambitions. The result is a focused brief with a point of view everyone can stand behind.
                         </p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <h3>Full-Stack Developer</h3>
-                        <div class="company">Digital Solutions Co.</div>
-                        <div class="date">2020 - 2022</div>
+                        <h3>02. Define</h3>
+                        <div class="company">Find the strongest direction</div>
+                        <div class="date">Week 02</div>
                         <p>
-                            Developed and maintained multiple client projects using modern JavaScript frameworks and Python. 
-                            Improved application performance by 40% through optimization and refactoring.
+                            We turn insights into a clear brand and experience strategy, then map the moments that will matter most to your customers.
                         </p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <h3>Junior Web Developer</h3>
-                        <div class="company">StartUp Hub</div>
-                        <div class="date">2019 - 2020</div>
+                        <h3>03. Design</h3>
+                        <div class="company">Make it unmistakably yours</div>
+                        <div class="date">Weeks 03–05</div>
                         <p>
-                            Built responsive web applications and RESTful APIs. Collaborated with design team to implement 
-                            pixel-perfect UIs and ensure cross-browser compatibility.
+                            Identity, interface, and content come together as one expressive system — tested early and refined with you in the room.
                         </p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <h3>Frontend Developer Intern</h3>
-                        <div class="company">Web Agency Pro</div>
-                        <div class="date">2018 - 2019</div>
+                        <h3>04. Deliver</h3>
+                        <div class="company">Launch with confidence</div>
+                        <div class="date">Week 06+</div>
                         <p>
-                            Assisted in developing client websites using HTML, CSS, and JavaScript. 
-                            Learned industry best practices and modern development workflows.
+                            We build, test, and prepare every detail for launch. Afterward, we stay close to help the work keep moving forward.
                         </p>
                     </div>
                 </div>
@@ -1111,22 +1087,22 @@ html {
     <!-- Contact Section -->
     <section id="contact">
         <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
+            <h2 class="section-title">Have a good idea? Let’s give it momentum.</h2>
             <div class="contact-content">
                 <form class="contact-form" id="contactForm">
                     <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required placeholder="Your Name">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" name="name" required placeholder="Jane Smith">
                     </div>
                     <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        <label for="email">Work email</label>
+                        <input type="email" id="email" name="email" required placeholder="jane@company.com">
                     </div>
                     <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" required placeholder="Your message here..."></textarea>
+                        <label for="message">Tell us a little about it</label>
+                        <textarea id="message" name="message" required placeholder="What are you building, and where do you need help?"></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Project Inquiry</button>
                 </form>
 
                 <div class="social-links">
@@ -1150,7 +1126,7 @@ html {
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>&copy; 2025 Full-Stack Developer Portfolio. Built with passion and modern web technologies.</p>
+            <p>&copy; 2026 Nexa Studio. Strategy, design, and digital experiences.</p>
         </div>
     </footer>
 
@@ -1161,10 +1137,10 @@ html {
     <script>
         // Typing Animation
         const texts = [
-            "Building scalable web applications",
-            "Creating elegant user interfaces",
-            "Designing robust backend systems",
-            "Deploying cloud solutions"
+            "Strategy with a point of view",
+            "Brands built to be remembered",
+            "Digital experiences with momentum",
+            "Small team, serious craft"
         ];
         let textIndex = 0;
         let charIndex = 0;
@@ -1314,7 +1290,7 @@ html {
             console.log('Form submitted:', data);
             
             // Show success message
-            alert('Thank you for your message! I will get back to you soon.');
+            alert('Thanks for reaching out. Our studio will be in touch soon.');
             contactForm.reset();
         });
 
