@@ -34,7 +34,7 @@
             --rose: #fb7185;
             --glow: rgba(34, 211, 238, 0.28);
             --on-accent: #041016;
-            --paper: #f3efe4;
+            --paper: #e8e2d1;
             --ink: #1d1b16;
             --radius: 18px;
             --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -58,6 +58,7 @@
             --rose: #be123c;
             --glow: rgba(8, 145, 178, 0.18);
             --on-accent: #ffffff;
+            --paper: #f3efe4;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -138,11 +139,6 @@
             display: flex; align-items: center; gap: .1rem;
         }
         .logo .bracket { color: var(--accent); }
-        .logo .caret {
-            display: inline-block; width: .55em; height: 1.05em; margin-left: .15rem;
-            background: var(--accent); animation: blink 1.1s steps(1) infinite;
-            vertical-align: -0.15em;
-        }
 
         .nav-links { display: flex; gap: 1.75rem; list-style: none; margin-left: auto; }
         .nav-links a {
@@ -221,12 +217,7 @@
             border: 1px solid var(--line); background: var(--surface);
             font: 500 .78rem var(--font-mono); color: var(--muted); margin-bottom: 1.75rem;
         }
-        .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); position: relative; }
-        .pulse::after {
-            content: ''; position: absolute; inset: -4px; border-radius: 50%;
-            border: 1px solid var(--green); animation: ping 1.8s ease-out infinite;
-        }
-        @keyframes ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+        .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent); }
 
         .hero-title {
             font: 700 clamp(2.4rem, 4.3vw, 3.8rem)/1.04 var(--font-display);
@@ -246,11 +237,6 @@
         }
         .terminal-line .prompt { color: var(--green); }
         .terminal-line .target { color: var(--accent); }
-        .typing-cursor {
-            display: inline-block; width: .55em; height: 1.1em; background: var(--accent);
-            vertical-align: -0.2em; margin-left: 2px; animation: blink 1s steps(1) infinite;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
 
         .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
         .hero-proof { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem; color: var(--muted); font-size: .88rem; }
@@ -395,34 +381,63 @@
         .bp-opt[aria-pressed="true"] .box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
         .receipt-wrap { position: sticky; top: 100px; }
+        /* Receipt colours: dark "screen" ticket by default, cream paper in light mode */
+        .receipt-paper {
+            --r-bg: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--surface-2)), var(--surface-2) 40%);
+            --r-ink: var(--text);
+            --r-sub: var(--muted);
+            --r-rule: #2e3548;
+            --r-phase: var(--accent);
+            --r-meter-off: #252c3d;
+            --r-meter-on: var(--accent);
+            --r-bar: color-mix(in srgb, var(--text) 55%, transparent);
+            /* Shadow + hairline outline live on this wrapper: the scalloped mask below would clip a box-shadow */
+            filter: drop-shadow(0 0 .6px rgba(255,255,255,.35)) drop-shadow(0 18px 30px rgba(0,0,0,.3));
+        }
+        [data-theme="light"] .receipt-paper {
+            --r-bg: var(--paper);
+            --r-ink: var(--ink);
+            --r-sub: #6b6553;
+            --r-rule: #b8b09a;
+            --r-phase: #5a5341;
+            --r-meter-off: #ddd5c1;
+            --r-meter-on: var(--ink);
+            --r-bar: var(--ink);
+            filter: drop-shadow(0 18px 32px rgba(20,22,28,.13)) drop-shadow(0 0 1px rgba(20,22,28,.25));
+        }
         .receipt {
-            background: var(--paper); color: var(--ink); font-family: var(--font-mono); font-size: .82rem;
-            padding: 1.8rem 1.6rem 1.4rem; border-radius: 6px 6px 0 0; position: relative;
-            box-shadow: 0 30px 60px rgba(0,0,0,.35); transform: rotate(1.2deg);
+            background: var(--r-bg); color: var(--r-ink); font-family: var(--font-mono); font-size: .82rem;
+            padding: 1.8rem 1.6rem calc(1.4rem + 8px); border-radius: 10px 10px 0 0; position: relative;
+            /* scalloped tear-off edge */
+            -webkit-mask: radial-gradient(circle 7px at 50% 100%, transparent 97%, #000) 50% 0 / 18px 100% repeat-x;
+                    mask: radial-gradient(circle 7px at 50% 100%, transparent 97%, #000) 50% 0 / 18px 100% repeat-x;
         }
-        [data-theme="light"] .receipt { box-shadow: 0 24px 50px rgba(20,22,28,.14); border: 1px solid #e6e0cf; border-bottom: none; }
-        .receipt::after {
-            content: ''; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px;
-            background:
-                linear-gradient(-45deg, transparent 10px, var(--paper) 0) 0 0 / 14px 14px repeat-x,
-                linear-gradient(45deg, transparent 10px, var(--paper) 0) 0 0 / 14px 14px repeat-x;
+        .receipt::before {
+            content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
         }
+        [data-theme="light"] .receipt::before { display: none; }
         .receipt h4 { text-align: center; font-size: 1rem; letter-spacing: .25em; }
-        .receipt .sub { text-align: center; color: #6b6553; font-size: .72rem; margin: .25rem 0 1rem; }
-        .rule { border: none; border-top: 1px dashed #b8b09a; margin: .9rem 0; }
+        .receipt .sub { text-align: center; color: var(--r-sub); font-size: .72rem; margin: .25rem 0 1rem; }
+        .rule { border: none; border-top: 1px dashed var(--r-rule); margin: .9rem 0; }
         .r-line { display: flex; gap: .4rem; align-items: baseline; padding: .18rem 0; animation: rIn .35s ease; }
         @keyframes rIn { from { opacity: 0; transform: translateX(-6px); } }
-        .r-line .lead { flex: 1; border-bottom: 1px dotted #b8b09a; transform: translateY(-4px); }
-        .r-phase { font-weight: 700; margin-top: .6rem; font-size: .74rem; letter-spacing: .08em; color: #5a5341; }
-        .r-empty { color: #7d7663; text-align: center; padding: 1.4rem 0; line-height: 1.7; }
+        .r-line .lead { flex: 1; border-bottom: 1px dotted var(--r-rule); transform: translateY(-4px); }
+        .r-phase { font-weight: 700; margin-top: .6rem; font-size: .74rem; letter-spacing: .08em; color: var(--r-phase); }
+        .r-empty { color: var(--r-sub); text-align: center; padding: 1.4rem 0; line-height: 1.7; }
         .r-total { font-weight: 700; font-size: .95rem; }
         .meter { display: flex; gap: 4px; margin: .5rem 0 .3rem; }
-        .meter i { flex: 1; height: 8px; background: #ddd5c1; border-radius: 2px; transition: background .3s; }
-        .meter i.on { background: var(--ink); }
-        .barcode { height: 38px; margin-top: 1rem; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px, var(--ink) 9px 12px, transparent 12px 14px); opacity: .85; }
-        .r-note { font-size: .68rem; color: #7d7663; text-align: center; margin-top: .6rem; }
+        .meter i { flex: 1; height: 8px; background: var(--r-meter-off); border-radius: 2px; transition: background .3s; }
+        .meter i.on { background: var(--r-meter-on); }
+        .barcode { height: 38px; margin-top: 1rem; --b: var(--r-bar); background: repeating-linear-gradient(90deg, var(--b) 0 2px, transparent 2px 4px, var(--b) 4px 5px, transparent 5px 9px, var(--b) 9px 12px, transparent 12px 14px); opacity: .85; }
+        .r-note { font-size: .68rem; color: var(--r-sub); text-align: center; margin-top: .6rem; }
         .bp-send { margin-top: 2.2rem; width: 100%; justify-content: center; }
-        .bp-send:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+        .bp-send:disabled {
+            background: var(--surface); color: var(--muted);
+            border: 1px dashed color-mix(in srgb, var(--muted) 50%, transparent);
+            cursor: not-allowed; transform: none; box-shadow: none;
+        }
+        .bp-send:disabled .arrow { transform: none; }
 
         /* ---------- Work ---------- */
         .work-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
@@ -491,14 +506,15 @@
 
         .contact-form {
             background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-            padding: 2.2rem; display: grid; gap: 1.3rem;
+            padding: 2.2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem;
         }
-        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .form-group { display: grid; gap: .45rem; }
+        .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        .form-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; min-width: 0; }
+        fieldset.form-group { min-inline-size: 0; padding: 0; margin: 0; }
         .form-group label, .form-label { font: 500 .78rem var(--font-mono); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
         .form-group input, .form-group textarea {
             background: var(--bg-2); border: 1px solid var(--line); color: var(--text);
-            padding: .9rem 1rem; border-radius: 10px; font: 400 .97rem var(--font-body);
+            width: 100%; padding: .9rem 1rem; border-radius: 10px; font: 400 .97rem var(--font-body);
             transition: border-color .2s, box-shadow .2s;
         }
         .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
@@ -631,7 +647,7 @@
     <!-- Navigation -->
     <nav>
         <div class="container">
-            <a href="#hero" class="logo" aria-label="CodeLedger home"><span class="bracket">[</span>CODELEDGER<span class="bracket">]</span><span class="caret"></span></a>
+            <a href="#hero" class="logo" aria-label="CodeLedger home"><span class="bracket">[</span>CODELEDGER<span class="bracket">]</span></a>
             <ul class="nav-links">
                 <li><a href="#services">Services</a></li>
                 <li><a href="#blueprint">Blueprint</a></li>
@@ -669,7 +685,7 @@
                     connect it to the tools you already use, and build the web apps around it. One team from blueprint to go-live.
                 </p>
                 <div class="terminal-line reveal" data-delay="2" aria-hidden="true">
-                    <span class="prompt">$</span> codeledger deploy --target <span class="target" id="typed-text"></span><span class="typing-cursor"></span>
+                    <span class="prompt">$</span> codeledger deploy --target <span class="target">your-business</span>
                 </div>
                 <div class="hero-buttons reveal" data-delay="3">
                     <a href="#blueprint" class="btn btn-primary">Build your blueprint <span class="arrow">→</span></a>
@@ -812,7 +828,7 @@
                 <div class="reveal" id="bpOptions"></div>
 
                 <div class="receipt-wrap reveal" data-delay="2">
-                    <div class="receipt" aria-live="polite">
+                    <div class="receipt-paper"><div class="receipt" aria-live="polite">
                         <h4>CODELEDGER</h4>
                         <div class="sub">PROJECT BLUEPRINT · DRAFT #<span id="bpNo">0001</span></div>
                         <hr class="rule">
@@ -823,7 +839,7 @@
                         <div class="r-line r-total"><span>Ballpark</span><span class="lead"></span><span id="bpWeeks">—</span></div>
                         <div class="barcode"></div>
                         <div class="r-note">Rough guide only. We refine it together in discovery.</div>
-                    </div>
+                    </div></div>
                     <button class="btn btn-primary bp-send" id="bpSend" disabled>Send this blueprint <span class="arrow">→</span></button>
                 </div>
             </div>
@@ -1034,23 +1050,6 @@
         const $$ = (s, el = document) => [...el.querySelectorAll(s)];
         const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        /* ---------- Typing line ---------- */
-        (() => {
-            const words = ['odoo-erp', 'inventory', 'accounting', 'customer-portal', 'integrations', 'your-business'];
-            const el = $('#typed-text');
-            let w = 0, c = 0, deleting = false;
-            function tick() {
-                const word = words[w];
-                c += deleting ? -1 : 1;
-                el.textContent = word.slice(0, c);
-                let delay = deleting ? 45 : 95;
-                if (!deleting && c === word.length) { deleting = true; delay = 1800; }
-                else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
-                setTimeout(tick, delay);
-            }
-            setTimeout(tick, 900);
-        })();
-
         /* ---------- Live ledger ---------- */
         (() => {
             const feed = [
@@ -1161,20 +1160,15 @@
             card.style.setProperty('--y', (e.clientY - r.top) + 'px');
         }));
 
-        /* ---------- Odoo module tiles light up in sequence ---------- */
+        /* ---------- Odoo module tiles light up once, then stay lit ---------- */
         (() => {
             const mods = $$('#moduleGrid .module');
             const order = [3, 0, 2, 4, 1, 5, 8, 7, 6]; // accounting first: everything posts to the ledger
-            let step = 0;
-            const run = () => {
-                if (step < order.length) mods[order[step++]].classList.add('lit');
-                else { mods.forEach(m => m.classList.remove('lit')); step = 0; }
-            };
-            const obs = new IntersectionObserver(([e]) => {
-                if (e.isIntersecting && !run.timer) run.timer = setInterval(run, 420);
-                else if (!e.isIntersecting && run.timer) { clearInterval(run.timer); run.timer = null; }
-            });
-            obs.observe($('#moduleGrid'));
+            new IntersectionObserver(([e], o) => {
+                if (!e.isIntersecting) return;
+                o.disconnect();
+                order.forEach((idx, n) => setTimeout(() => mods[idx].classList.add('lit'), reduceMotion ? 0 : n * 120));
+            }, { threshold: 0.4 }).observe($('#moduleGrid'));
         })();
 
         /* ---------- Process line ---------- */
